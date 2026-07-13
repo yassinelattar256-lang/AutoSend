@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الأتمتة الفائقة</title>
+    <style>
+        :root {
+            --bg-gradient: radial-gradient(circle at 20% 30%, #150d2a 0%, #070514 100%);
+            --panel-bg: rgba(20, 15, 38, 0.55);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --primary: #8a2be2;
+            --accent-cyan: #00f0ff;
+            --whatsapp-green: #25D366;
+            --discord-blue: #5865F2;
+            --tiktok-pink: #FE2C55;
+            --text-main: #f0edff;
+            --text-muted: #a39cb5;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            margin: 0; padding: 0; min-height: 100vh;
+            display: flex; justify-content: center; align-items: center; direction: rtl;
+        }
+        .dashboard-container { max-width: 1100px; width: 95%; padding: 30px; margin: 40px auto; }
+        .panel { 
+            background: var(--panel-bg); backdrop-filter: blur(20px); 
+            border: 1px solid var(--border-glass); border-radius: 24px; padding: 30px; 
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); 
+        }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-glass); padding-bottom: 20px; margin-bottom: 35px; }
+        .dashboard-grid { display: grid; grid-template-columns: 1.2fr 1.8fr; gap: 30px; }
+        @media (max-width: 900px) { .dashboard-grid { grid-template-columns: 1fr; } }
+        
+        .form-group { margin-bottom: 22px; }
+        label { display: block; margin-bottom: 9px; font-size: 14px; color: var(--text-muted); }
+        input, textarea {
+            width: 100%; padding: 14px 16px; background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; color: #fff;
+        }
+        input:focus, textarea:focus { outline: none; border-color: var(--accent-cyan); box-shadow: 0 0 12px rgba(0, 240, 255, 0.25); }
+        button {
+            width: 100%; padding: 14px; background: linear-gradient(135deg, var(--primary) 0%, #6a1b9a 100%);
+            border: none; border-radius: 12px; color: white; font-weight: 700; cursor: pointer; transition: all 0.3s;
+        }
+        button:hover { transform: translateY(-2px); filter: brightness(1.1); }
+        
+        .platform-showcase { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 25px; }
+        .platform-card {
+            background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.3s;
+        }
+        .platform-card.active[data-platform="whatsapp"] { border-color: var(--whatsapp-green); background: rgba(37, 211, 102, 0.1); }
+        .platform-card.active[data-platform="discord"] { border-color: var(--discord-blue); background: rgba(88, 101, 242, 0.1); }
+        .platform-card.active[data-platform="tiktok"] { border-color: var(--tiktok-pink); background: rgba(254, 44, 85, 0.1); }
+        
+        .integration-sandbox {
+            background: rgba(0,0,0,0.3); border: 1px dashed rgba(255,255,255,0.15);
+            border-radius: 16px; padding: 30px; text-align: center; margin-top: 20px;
+        }
+        .qr-mock-img { width: 150px; height: 150px; background: white; margin: 15px auto; padding: 10px; border-radius: 12px; }
+    </style>
+</head>
+<body>
+    <div class="panel dashboard-container">
+        <div class="header-bar">
+            <h2>لوحة إدارة وتكوين البوتات السحابية</h2>
+            <span style="font-size:12px; background:rgba(0,240,255,0.15); color:var(--accent-cyan); padding:6px 12px; border-radius:12px;">النظام نشط وجاهز</span>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- اليمين: حقول التحكم والبرومبت -->
+            <div class="panel" style="background: rgba(0,0,0,0.2);">
+                <h3 style="color: var(--accent-cyan);">إعداد مصفوفة الاستجابة</h3>
+                <form action="/save-bot-config" method="POST">
+                    <div class="form-group">
+                        <label>الكلمة المفتاحية (Trigger Word):</label>
+                        <input type="text" name="triggerWord" placeholder="مثال: الأسعار، تفاصيل، اشتراك" required>
+                    </div>
+                    <div class="form-group">
+                        <label>نص البرومبت أو الرد الذكي المتكامل:</label>
+                        <textarea name="fullPrompt" style="height:150px; resize: none;" placeholder="اكتب الرد التلقائي الشامل الذي سيتم إرساله فورًا للعميل عند إطلاق الكلمة المفتاحية..." required></textarea>
+                    </div>
+                    <button type="submit">تحديث وحفظ الإعدادات</button>
+                </form>
+            </div>
+
+            <!-- اليسار: المنصات وطرق الربط -->
+            <div class="panel" style="background: rgba(0,0,0,0.2);">
+                <h3>تفعيل قنوات الربط الآلي</h3>
+                <div class="platform-showcase">
+                    <div class="platform-card active" data-platform="whatsapp" onclick="switchPlatform('whatsapp')">
+                        <div style="font-size: 24px; color: var(--whatsapp-green);">WhatsApp</div>
+                    </div>
+                    <div class="platform-card" data-platform="discord" onclick="switchPlatform('discord')">
+                        <div style="font-size: 24px; color: var(--discord-blue);">Discord</div>
+                    </div>
+                    <div class="platform-card" data-platform="tiktok" onclick="switchPlatform('tiktok')">
+                        <div style="font-size: 24px; color: var(--tiktok-pink);">TikTok Live</div>
+                    </div>
+                </div>
+
+                <div class="integration-sandbox">
+                    <h4 id="sandbox-title" style="margin:0 0 10px 0; color:var(--accent-cyan);">بوابة تطبيق WhatsApp</h4>
+                    <p id="sandbox-desc" style="font-size:13px; color:var(--text-muted);">امسح كود المزامنة لربط حساب متجرك وتعميم الرد التلقائي.</p>
+                    <div id="qr-container">
+                        <div class="qr-mock-img" style="display: flex; align-items: center; justify-content: center; color: black; font-weight: bold; font-size: 12px; margin: 15px auto;">[محاكاة كود QR]</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchPlatform(plat) {
+            document.querySelectorAll('.platform-card').forEach(c => c.classList.remove('active'));
+            document.querySelector('.platform-card[data-platform="'+plat+'"]').classList.add('active');
+            
+            const title = document.getElementById('sandbox-title');
+            const desc = document.getElementById('sandbox-desc');
+            const qr = document.getElementById('qr-container');
+            
+            if(plat === 'whatsapp') {
+                title.innerText = "بوابة تطبيق WhatsApp";
+                desc.innerText = "امسح كود المزامنة لربط حساب متجرك وتعميم الرد التلقائي.";
+                qr.style.display = 'block';
+            } else if(plat === 'discord') {
+                title.innerText = "بوابة تفويض سيرفر Discord";
+                desc.innerText = "منح البوت صلاحية قراءة وإرسال الرسائل التلقائية داخل قنوات الشات.";
+                qr.style.display = 'none';
+            } else if(plat === 'tiktok') {
+                title.innerText = "بوابة تتبع تيك توك لايف";
+                desc.innerText = "أدخل معرف الحساب لمراقبة الكلمات المفتاحية مباشرة أثناء البث.";
+                qr.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
